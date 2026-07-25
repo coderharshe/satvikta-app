@@ -60,7 +60,7 @@ export default function App() {
     <View style={styles.container}>
       <WebView
         originWhitelist={['*']}
-        source={{ html: htmlContent }}
+        source={{ html: htmlContent, baseUrl: 'https://satvikta.app' }}
         style={styles.webview}
         javaScriptEnabled={true}
         domStorageEnabled={true}
