@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SATVIKTA - Mental Wellness App</title>
+  <style>
+    :root {
+      --bg: #f8f5f9;
+      --card: rgba(255,255,255,0.78);
+      --lavender: #cdb4db;
+      --sage: #b7d3c2;
+      --cream: #faf7f2;
+      --mist: #afcbda;
+      --text: #3f3d56;
+      --subtext: #6c6a7f;
+      --border: rgba(63, 61, 86, 0.08);
+      --shadow: 0 12px 35px rgba(144, 138, 166, 0.15);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fdf9ff, #f6fbf8, #f7fafc);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 420px;
+      min-height: 860px;
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 34px;
+      box-shadow: 0 30px 60px rgba(107, 98, 140, 0.15);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      min-height: 860px;
+      padding: 24px 20px 96px;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .soft-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(205,180,219,0.35), transparent 32%),
+        radial-gradient(circle at top right, rgba(183,211,194,0.35), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(175,203,218,0.25), transparent 30%);
+      pointer-events: none;
+    }
+
+    .centered {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 860px;
+      padding: 32px 24px;
+    }
+
+    .logo-badge {
+      width: 98px;
+      height: 98px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #eadbf3, #dff0e7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .app-name {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      color: var(--subtext);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, var(--lavender), var(--sage));
+      color: #2f2c42;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: var(--shadow);
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--subtext);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font-size: 0.95rem;
+      outline: none;
+      background: rgba(255,255,255,0.9);
+      color: var(--text);
+    }
+
+    textarea {
+      resize: none;
+      min-height: 72px;
+    }
+
+    .mood-grid,
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .chip {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .feature {
+      padding: 18px 14px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.72));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .feature h4 {
+      margin-top: 10px;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .feature p {
+      font-size: 0.82rem;
+      color: var(--subtext);
+      line-height: 1.4;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .hello {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .small {
+      font-size: 0.85rem;
+      color: var(--subtext);
+    }
+
+    .summary-box {
+      padding: 15px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f7ecfb, #edf8f0);
+      line-height: 1.6;
+      font-size: 0.92rem;
+      color: #44415c;
+      border: 1px solid rgba(63,61,86,0.06);
+    }
+
+    .chat-box {
+      height: 320px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 12px 14px;
+      border-radius: 18px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+      font-size: 0.92rem;
+    }
+
+    .msg.user {
+      margin-left: auto;
+      background: #e9f5ef;
+      border-bottom-right-radius: 6px;
+    }
+
+    .msg.bot {
+      background: #f3edf8;
+      border-bottom-left-radius: 6px;
+    }
+
+    .quick-replies {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+      padding-bottom: 2px;
+    }
+
+    .quick-replies button {
+      white-space: nowrap;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: white;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    .therapist-card,
+    .video-card,
+    .progress-card {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .therapist-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e7d5f1, #dff0e7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .therapist-card h4,
+    .video-card h4,
+    .progress-card h4 {
+      margin-bottom: 4px;
+    }
+
+    .therapist-card p,
+    .video-card p,
+    .progress-card p {
+      font-size: 0.86rem;
+      color: var(--subtext);
+      line-height: 1.5;
+    }
+
+    .price-tag {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #eef8f2;
+      color: #3c6a52;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.86);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(63,61,86,0.08);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 6px 16px;
+    }
+
+    .nav button {
+      background: none;
+      border: none;
+      color: var(--subtext);
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav button.active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .back-btn {
+      margin-bottom: 14px;
+      background: transparent;
+      border: none;
+      color: var(--subtext);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .notice {
+      font-size: 0.8rem;
+      color: #7b728f;
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="soft-bg"></div>
+
+    <!-- Splash -->
+    <section class="screen active" id="splash">
+      <div class="centered">
+        <div class="logo-badge">
+          <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+            <path d="M32 12C26 18 23 22 23 28C23 34 27 39 32 39C37 39 41 34 41 28C41 22 38 18 32 12Z" fill="#B7D3C2"/>
+            <path d="M18 28C14 31 12 35 12 39C12 46 18 51 25 51C30 51 34 48 36 43" stroke="#8D74A3" stroke-width="3" stroke-linecap="round"/>
+            <path d="M46 28C50 31 52 35 52 39C52 46 46 51 39 51C34 51 30 48 28 43" stroke="#8D74A3" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="26" r="18" stroke="#D8BCE7" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="app-name">SATVIKTA</div>
+        <div class="tagline">Calm mind, gentle healing.</div>
+        <button class="btn" onclick="showScreen('login')">Get Started</button>
+      </div>
+    </section>
+
+    <!-- Login -->
+    <section class="screen" id="login">
+      <button class="back-btn" onclick="showScreen('splash')">← Back</button>
+      <div class="title">Welcome</div>
+      <div class="subtitle">Fill in your details to begin your wellness journey.</div>
+
+      <div class="card">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input id="name" type="text" placeholder="Enter your name" />
+        </div>
+
+        <div class="form-group">
+          <label>Age</label>
+          <input id="age" type="number" placeholder="Enter your age" />
+        </div>
+
+        <div class="form-group">
+          <label>Gender</label>
+          <select id="gender">
+            <option value="">Select gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Occupation</label>
+          <input id="occupation" type="text" placeholder="Student / Working / Other" />
+        </div>
+
+        <div class="form-group">
+          <label>Mobile No. / Email</label>
+          <input id="contact" type="text" placeholder="Enter mobile number or email" />
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input id="password" type="password" placeholder="Create password" />
+        </div>
+
+        <button class="btn" onclick="saveUser()">Continue</button>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="screen" id="dashboard">
+      <div class="topbar">
+        <div>
+          <div class="hello" id="helloName">Hello</div>
+          <div class="small">How are you feeling today?</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="subtitle" style="margin-bottom:10px;">Choose your mood</div>
+        <div class="mood-grid">
+          <div class="chip">Calm</div>
+          <div class="chip">Tired</div>
+          <div class="chip">Anxious</div>
+          <div class="chip">Low</div>
+          <div class="chip">Overwhelmed</div>
+          <div class="chip">Hopeful</div>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature" onclick="openTab('home')">
+          <div>🏠</div>
+          <h4>Home</h4>
+          <p>Daily routine, habit check and wellness summary.</p>
+        </div>
+        <div class="feature" onclick="openTab('chat')">
+          <div>💬</div>
+          <h4>AI Chat</h4>
+          <p>Talk to supportive AI about stress and emotions.</p>
+        </div>
+        <div class="feature" onclick="openTab('sessions')">
+          <div>🧑‍⚕️</div>
+          <h4>Book My Sessions</h4>
+          <p>Online therapy sessions with trusted therapists.</p>
+        </div>
+        <div class="feature" onclick="openTab('wellbeing')">
+          <div>🧘</div>
+          <h4>Well-being</h4>
+          <p>Yoga, breathing, meditation and emergency support.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="title" style="font-size:1.1rem;">Weekly Progress</div>
+        <div class="subtitle">Track your growth gently and consistently.</div>
+        <button class="btn secondary" onclick="openTab('progress')">View Progress</button>
+      </div>
+
+      <div class="nav">
+        <button class="active" onclick="openTab('home')">🏠<span>Home</span></button>
+        <button onclick="openTab('chat')">💬<span>Chat</span></button>
+        <button onclick="openTab('sessions')">🧑‍⚕️<span>Sessions</span></button>
+        <button onclick="openTab('wellbeing')">🧘<span>Well-being</span></button>
+      </div>
+    </section>
+
+    <!-- Home -->
+    <section class="screen" id="home">
+      <button class="back-btn" onclick="showScreen('dashboard')">← Back</button>
+      <div class="title">Daily Routine Check</div>
+      <div class="subtitle">Tell us about your day and get a gentle AI wellness summary.</div>
+
+      <div class="card">
+        <div class="form-group">
+          <label>Physical activity</label>
+          <select id="physical">
+            <option>Low</option>
+            <option>Moderate</option>
+            <option>High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Work / study hours</label>
+          <input id="workHours" type="number" placeholder="Example: 6" />
+        </div>
+
+        <div class="form-group">
+          <label>Food habits</label>
+          <select id="foodHabits">
+            <option>Healthy and regular</option>
+            <option>Somewhat irregular</option>
+            <option>Unhealthy / skipped meals</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Screen time (hours)</label>
+          <input id="screenTime" type="number" placeholder="Example: 8" />
+        </div>
+
+        <div class="form-group">
+          <label>Sleep (hours)</label>
+          <input id="sleepHours" type="number" placeholder="Example: 7" />
+        </div>
+
+        <button class="btn" onclick="generateSummary()">Generate AI Summary</button>
+      </div>
+
+      <div class="card hidden" id="summaryCard">
+        <div class="title" style="font-size:1.1rem;">AI Wellness Summary</div>
+        <div class="summary-box" id="summaryText"></div>
+        <div class="notice">This is a supportive wellness summary, not a medical diagnosis.</div>
+      </div>
+
+      <div class="nav">
+        <button class="active" onclick="openTab('home')">🏠<span>Home</span></button>
+        <button onclick="openTab('chat')">💬<span>Chat</span></button>
+        <button onclick="openTab('sessions')">🧑‍⚕️<span>Sessions</span></button>
+        <button onclick="openTab('wellbeing')">🧘<span>Well-being</span></button>
+      </div>
+    </section>
+
+    <!-- Chat -->
+    <section class="screen" id="chat">
+      <button class="back-btn" onclick="showScreen('dashboard')">← Back</button>
+      <div class="title">AI Chat Support</div>
+      <div class="subtitle">A calm space to talk about stress, trauma, panic, overthinking, or anxiety.</div>
+
+      <div class="card">
+        <div class="quick-replies">
+          <button onclick="quickMessage('I feel anxious')">I feel anxious</button>
+          <button onclick="quickMessage('I can’t sleep')">I can’t sleep</button>
+          <button onclick="quickMessage('I feel low')">I feel low</button>
+          <button onclick="quickMessage('I had a panic moment')">Panic moment</button>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+          <div class="msg bot">Hi, I’m here with you. Tell me what has been bothering you lately.</div>
+        </div>
+
+        <div class="form-group">
+          <textarea id="chatInput" placeholder="Share your feelings here..."></textarea>
+        </div>
+        <button class="btn" onclick="sendChat()">Send</button>
+        <div class="notice">If you feel unsafe or at immediate risk, contact emergency services or a trusted person right away.</div>
+      </div>
+
+      <div class="nav">
+        <button onclick="openTab('home')">🏠<span>Home</span></button>
+        <button class="active" onclick="openTab('chat')">💬<span>Chat</span></button>
+        <button onclick="openTab('sessions')">🧑‍⚕️<span>Sessions</span></button>
+        <button onclick="openTab('wellbeing')">🧘<span>Well-being</span></button>
+      </div>
+    </section>
+
+    <!-- Sessions -->
+    <section class="screen" id="sessions">
+      <button class="back-btn" onclick="showScreen('dashboard')">← Back</button>
+      <div class="title">Book My Sessions</div>
+      <div class="subtitle">Choose trusted online support that feels comfortable for you.</div>
+
+      <div class="card">
+        <div class="price-tag">Session Price: ₹699</div>
+
+        <div class="form-group">
+          <label>Preferred therapist gender</label>
+          <select>
+            <option>Female</option>
+            <option>Male</option>
+            <option>No preference</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Therapy type</label>
+          <select>
+            <option>Anxiety support</option>
+            <option>Stress management</option>
+            <option>Depression support</option>
+            <option>Trauma guidance</option>
+            <option>Panic management</option>
+            <option>Student counseling</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="therapist-card">
+        <div class="therapist-top">
+          <div class="avatar">MS</div>
+          <div>
+            <h4>Dr. Meera Sharma</h4>
+            <p>Clinical Psychologist • 8+ years</p>
+          </div>
+        </div>
+        <p>Specialization: Anxiety, depression, emotional burnout</p>
+        <p>Qualification: M.Phil Clinical Psychology</p>
+        <button class="btn" style="margin-top:12px;">Book Now</button>
+      </div>
+
+      <div class="therapist-card">
+        <div class="therapist-top">
+          <div class="avatar">AV</div>
+          <div>
+            <h4>Dr. Arjun Verma</h4>
+            <p>Counseling Psychologist • 6+ years</p>
+          </div>
+        </div>
+        <p>Specialization: Stress, student mental health, panic support</p>
+        <p>Qualification: M.A. Counseling Psychology</p>
+        <button class="btn" style="margin-top:12px;">Book Now</button>
+      </div>
+
+      <div class="therapist-card">
+        <div class="therapist-top">
+          <div class="avatar">NK</div>
+          <div>
+            <h4>Dr. Naina Kapoor</h4>
+            <p>Trauma Therapist • 10+ years</p>
+          </div>
+        </div>
+        <p>Specialization: Trauma recovery, grief, self-esteem</p>
+        <p>Qualification: PsyD in Trauma Therapy</p>
+        <button class="btn" style="margin-top:12px;">Book Now</button>
+      </div>
+
+      <div class="nav">
+        <button onclick="openTab('home')">🏠<span>Home</span></button>
+        <button onclick="openTab('chat')">💬<span>Chat</span></button>
+        <button class="active" onclick="openTab('sessions')">🧑‍⚕️<span>Sessions</span></button>
+        <button onclick="openTab('wellbeing')">🧘<span>Well-being</span></button>
+      </div>
+    </section>
+
+    <!-- Wellbeing -->
+    <section class="screen" id="wellbeing">
+      <button class="back-btn" onclick="showScreen('dashboard')">← Back</button>
+      <div class="title">Physical & Mental Well-being</div>
+      <div class="subtitle">Helpful videos and support for daily calm and emergency situations.</div>
+
+      <div class="video-card">
+        <h4>Morning Yoga Flow</h4>
+        <p>8 min • gentle stretching for a fresh start</p>
+      </div>
+
+      <div class="video-card">
+        <h4>Guided Meditation for Stress</h4>
+        <p>10 min • calming audio-based session</p>
+      </div>
+
+      <div class="video-card">
+        <h4>Breathing for Panic Relief</h4>
+        <p>5 min • helps during panic or anxiety moments</p>
+      </div>
+
+      <div class="video-card">
+        <h4>Calm Music for Rest</h4>
+        <p>20 min • soft background music for emotional comfort</p>
+      </div>
+
+      <div class="video-card">
+        <h4>Emergency Anxiety Attack Support</h4>
+        <p>4 min • grounding steps for sudden emotional overload</p>
+      </div>
+
+      <div class="nav">
+        <button onclick="openTab('home')">🏠<span>Home</span></button>
+        <button onclick="openTab('chat')">💬<span>Chat</span></button>
+        <button onclick="openTab('sessions')">🧑‍⚕️<span>Sessions</span></button>
+        <button class="active" onclick="openTab('wellbeing')">🧘<span>Well-being</span></button>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="screen" id="progress">
+      <button class="back-btn" onclick="showScreen('dashboard')">← Back</button>
+      <div class="title">Weekly Progress</div>
+      <div class="subtitle">Small steps matter. Track your improvement week by week.</div>
+
+      <div class="progress-card">
+        <h4>Mood Trend</h4>
+        <p>Week mood score: 7/10</p>
+      </div>
+
+      <div class="progress-card">
+        <h4>Sleep Improvement</h4>
+        <p>Average sleep is improving compared to last week.</p>
+      </div>
+
+      <div class="progress-card">
+        <h4>Activity Consistency</h4>
+        <p>You completed 4 wellness actions this week.</p>
+      </div>
+
+      <div class="progress-card">
+        <h4>AI Weekly Summary</h4>
+        <p>Your emotional pattern looks more balanced this week. Better sleep and gentle daily routines are helping, though high screen time may still be affecting focus and calmness.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let currentUser = {
+      name: "Friend",
+      age: "",
+      gender: "",
+      occupation: "",
+      contact: ""
+    };
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
+      document.getElementById(id).classList.add("active");
+    }
+
+    function openTab(id) {
+      showScreen(id);
+    }
+
+    function saveUser() {
+      const name = document.getElementById("name").value.trim();
+      const age = document.getElementById("age").value.trim();
+      const gender = document.getElementById("gender").value;
+      const occupation = document.getElementById("occupation").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!name || !age || !gender || !occupation || !contact || !password) {
+        alert("Please fill all fields.");
+        return;
+      }
+
+      currentUser = { name, age, gender, occupation, contact };
+      document.getElementById("helloName").textContent = `Hello, ${name}`;
+      showScreen("dashboard");
+    }
+
+    function generateSummary() {
+      const physical = document.getElementById("physical").value;
+      const workHours = parseInt(document.getElementById("workHours").value || "0");
+      const foodHabits = document.getElementById("foodHabits").value;
+      const screenTime = parseInt(document.getElementById("screenTime").value || "0");
+      const sleepHours = parseInt(document.getElementById("sleepHours").value || "0");
+
+      let issues = [];
+      let suggestions = [];
+
+      if (physical === "Low") {
+        issues.push("low physical movement");
+        suggestions.push("try 20–30 minutes of light walking or stretching");
+      }
+
+      if (workHours >= 9) {
+        issues.push("high work or study pressure");
+        suggestions.push("take short breaks between work sessions");
+      }
+
+      if (foodHabits.includes("irregular") || foodHabits.includes("Unhealthy")) {
+        issues.push("irregular food habits");
+        suggestions.push("have meals on time and stay hydrated");
+      }
+
+      if (screenTime >= 7) {
+        issues.push("high screen exposure");
+        suggestions.push("reduce screen time before bedtime");
+      }
+
+      if (sleepHours > 0 && sleepHours < 7) {
+        issues.push("insufficient sleep");
+        suggestions.push("build a gentle and consistent sleep routine");
+      }
+
+      let message = `Based on your routine, ${currentUser.name}, `;
+      if (issues.length === 0) {
+        message += `your habits appear fairly balanced. You seem to be maintaining a supportive daily structure, which may help emotional well-being. Keep following healthy routines and checking in with yourself regularly.`;
+      } else {
+        message += `there may be signs of stress, tiredness, or emotional overload related to ${issues.join(", ")}. These patterns can sometimes contribute to anxiety, low mood, poor focus, or mental fatigue. A helpful next step would be to ${suggestions.join(", ")}.`;
+      }
+
+      document.getElementById("summaryText").textContent = message;
+      document.getElementById("summaryCard").classList.remove("hidden");
+    }
+
+    function quickMessage(text) {
+      document.getElementById("chatInput").value = text;
+      sendChat();
+    }
+
+    function sendChat() {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      addMessage(text, "user");
+      const reply = getBotReply(text);
+      setTimeout(() => addMessage(reply, "bot"), 350);
+
+      input.value = "";
+    }
+
+    function addMessage(text, type) {
+      const chatBox = document.getElementById("chatBox");
+      const msg = document.createElement("div");
+      msg.className = `msg ${type}`;
+      msg.textContent = text;
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getBotReply(text) {
+      const message = text.toLowerCase();
+
+      if (message.includes("anxious") || message.includes("panic")) {
+        return `${currentUser.name}, I’m sorry you're feeling this way. Try this with me: inhale for 4 seconds, hold for 4, and exhale slowly for 6. Repeat that 5 times. Anxiety can build from overload, lack of rest, or emotional pressure. You are not alone right now.`;
+      }
+
+      if (message.includes("sleep") || message.includes("can't sleep")) {
+        return `Sleep difficulties are often linked with stress, screen time, or overthinking. Try putting your phone away 30 minutes before bed, dim the lights, and listen to a calm breathing or meditation session from the Well-being section.`;
+      }
+
+      if (message.includes("low") || message.includes("sad") || message.includes("depressed")) {
+        return `Thank you for sharing that honestly. Feeling low can come from emotional exhaustion, loneliness, or daily stress. Please be gentle with yourself today. Start small: drink water, step into fresh air, and talk to someone you trust if possible.`;
+      }
+
+      if (message.includes("trauma")) {
+        return `What you went through matters, and your feelings are valid. Healing from trauma takes time and support. If you want, you can speak step by step here, or use the Sessions section to explore speaking with a therapist.`;
+      }
+
+      return `Thank you for sharing, ${currentUser.name}. What you're feeling deserves care and attention. Try telling me a little more about when these feelings become strongest, and I’ll guide you gently from there.`;
+    }
+  </script>
+</body>
+</html>
