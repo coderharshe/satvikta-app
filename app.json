@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "SATVIKTA",
-    "slug": "satvikta-app",
+    "slug": "satvikta",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -20,6 +20,15 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "40e6729c-e376-443d-8287-a775879316da"
+      }
+    },
+    "owner": "shp-stack",
+    "plugins": [
+      "expo-asset"
+    ]
   }
 }
