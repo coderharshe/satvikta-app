@@ -335,6 +335,57 @@
       line-height: 1.5;
     }
 
+    .video-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2.4 / 1;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .video-thumb.yoga { background: linear-gradient(135deg, #a177cc, #7847ad); }
+    .video-thumb.meditation { background: linear-gradient(135deg, #72addd, #3f7ea8); }
+    .video-thumb.breathing { background: linear-gradient(135deg, #f0a878, #dd7288); }
+    .video-thumb.music { background: linear-gradient(135deg, #63b189, #3d8a63); }
+    .video-thumb.emergency { background: linear-gradient(135deg, #e2897f, #c6595a); }
+
+    .play-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.95);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .play-btn::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 11px 0 11px 18px;
+      border-color: transparent transparent transparent #8b5fbf;
+      margin-left: 4px;
+    }
+
+    .video-player {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #000;
+    }
+
     .price-tag {
       display: inline-block;
       padding: 8px 12px;
@@ -697,26 +748,41 @@
       <div class="subtitle">Helpful videos and support for daily calm and emergency situations.</div>
 
       <div class="video-card">
+        <div class="video-thumb yoga" data-yt="4pKly2JojMw" onclick="playVideo(this)">
+          <button class="play-btn" aria-label="Play Morning Yoga Flow"></button>
+        </div>
         <h4>Morning Yoga Flow</h4>
-        <p>8 min • gentle stretching for a fresh start</p>
+        <p>10 min • gentle stretching for a fresh start</p>
       </div>
 
       <div class="video-card">
+        <div class="video-thumb meditation" data-yt="5d6TriLBQmE" onclick="playVideo(this)">
+          <button class="play-btn" aria-label="Play Guided Meditation for Stress"></button>
+        </div>
         <h4>Guided Meditation for Stress</h4>
         <p>10 min • calming audio-based session</p>
       </div>
 
       <div class="video-card">
+        <div class="video-thumb breathing" data-yt="nJYwx94tLdA" onclick="playVideo(this)">
+          <button class="play-btn" aria-label="Play Breathing for Panic Relief"></button>
+        </div>
         <h4>Breathing for Panic Relief</h4>
         <p>5 min • helps during panic or anxiety moments</p>
       </div>
 
       <div class="video-card">
+        <div class="video-thumb music" data-yt="qsEBaIMCKl4" onclick="playVideo(this)">
+          <button class="play-btn" aria-label="Play Calm Music for Rest"></button>
+        </div>
         <h4>Calm Music for Rest</h4>
         <p>20 min • soft background music for emotional comfort</p>
       </div>
 
       <div class="video-card">
+        <div class="video-thumb emergency" data-yt="pjRMg6KALiw" onclick="playVideo(this)">
+          <button class="play-btn" aria-label="Play Emergency Anxiety Attack Support"></button>
+        </div>
         <h4>Emergency Anxiety Attack Support</h4>
         <p>4 min • grounding steps for sudden emotional overload</p>
       </div>
@@ -839,6 +905,19 @@
 
       document.getElementById("summaryText").textContent = message;
       document.getElementById("summaryCard").classList.remove("hidden");
+    }
+
+    function playVideo(thumb) {
+      const videoId = thumb.getAttribute("data-yt");
+      if (!videoId) {
+        alert("This video will be added soon.");
+        return;
+      }
+      thumb.onclick = null;
+      thumb.innerHTML =
+        '<iframe class="video-player" src="https://www.youtube.com/embed/' +
+        videoId +
+        '?autoplay=1&rel=0" title="video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
     }
 
     function quickMessage(text) {
